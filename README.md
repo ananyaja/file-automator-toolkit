@@ -1,5 +1,3 @@
-## README.md
-
 # File Automator Toolkit
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -29,8 +27,6 @@ pip install pandas openpyxl
 ```
 
 ## Quick Start
-
-Bash
 
 ```shell
 # 1. Create and activate a virtual environment
@@ -82,6 +78,11 @@ file-automator-toolkit/
 - **In Scope:** Deterministic local batch merging of CSV/Excel files, `.zip` packaging, creation-date folder sorting, and reproducible CLI/script workflows.
 - **Non-Goals:** Multi-user cloud storage sync, real-time streaming ETL, heavy BI dashboards, or distributed cluster orchestration.
 
+## Credits
+
+- **AI Assistance:** Developed with support from Gemini and complementary AI coding/research tools for drafting, structuring, and iteration.
+- **Foundations & Research:** Gratitude to the mathematicians, computer scientists, relational-database pioneers, and open-source maintainers whose work underpins Python, tabular data processing, compression, and modern computing.
+
 ## License
 
-This repository's code is licensed under the MIT License—see [LICENSE](LICENSE) for details. Historical game rules remain in the public domain or under their respective terms.
+This repository's code is licensed under the MIT License—see [LICENSE](LICENSE) for details.
