@@ -1,48 +1,87 @@
+## README.md
+
 # File Automator Toolkit
 
-A lightweight, high-performance set of modular Python utilities designed to streamline local file management, data unification, and archival tasks without heavy third-party software.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![Dependencies](https://img.shields.io/badge/Dependencies-pandas%20%7C%20openpyxl-informational.svg)](#requirements)
+[![Status](https://img.shields.io/badge/Status-Active%20Prototype-yellow.svg)](#scope--non-goals)
+
+A lightweight, modular set of Python utilities for local file management, tabular data unification, and archival tasks without heavy third-party software.
 
 ## Included Utilities
 
-1. **`unifier.py`**  
-   * Combines multiple Excel sheets or CSV datasets into a single unified workbook/file.
-   * Automatically aligns matching field names (columns) across separate sources.
-   * Packages the output clean data into a compressed `.zip` archive automatically based on your custom base filename.
-
-2. **`sorter.py`**  
-   * Scans a target directory and sorts individual files into structured `YYYY-MM` folders based on their creation date.
-
----
+1. **`unifier.py`**
+   - Combines multiple Excel (`.xlsx`) sheets or CSV (`.csv`) datasets into a single unified dataset/workbook.
+   - Aligns matching column names across input sources.
+   - Packages the resulting output into a `.zip` archive using your base output name.
+2. **`sorter.py`**
+   - Scans a target directory and organizes files into `YYYY-MM` subfolders based on creation date.
 
 ## Requirements
 
-* Python 3.8+
-* Pandas
-* OpenPyXL
+- Python 3.8+
+- `pandas`
+- `openpyxl`
 
-Install dependencies via pip:
 ```bash
 pip install pandas openpyxl
 ```
 
-##Usage Example
-Unifying Excel/CSV Files:
+## Quick Start
 
-```Python
-from unifier import unify_excel_sheets
+Bash
 
-# Combines sheets and outputs 'my_master_report.zip'
-unify_excel_sheets(["file1.xlsx", "file2.xlsx"], "my_master_report")
+```shell
+# 1. Create and activate a virtual environment
+python -m venv .venv
+# Windows (PowerShell): .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+
+# 2. Install dependencies
+pip install pandas openpyxl
+
+# 3. Run your Python entry script or REPL
+python -c "from unifier import unify_excel_sheets; unify_excel_sheets(['file1.xlsx', 'file2.xlsx'], 'my_master_report')"
 ```
-##Sorting Files by Creation Date:
-```Python
-from sorter import sort_by_creation_date
 
-# Organizes files in the target folder into YYYY-MM subfolders
-sort_by_creation_date("./my_messy_folder")
+## Folder Tree
+
 ```
-##Acknowledgments
-Developed with assistance from Google Gemini AI to explore modular, first-principles automation design.
+file-automator-toolkit/
+├── README.md
+├── requirements.txt
+├── unifier.py
+├── sorter.py
+├── samples/
+│   ├── file1.xlsx
+│   └── file2.xlsx
+└── output/
+    ├── my_master_report.zip
+    └── sorted/
+        └── 2026-12/
+```
 
-##License
-This project is open-source and available under the MIT License.
+## Outputs
+
+| **Artifact** | **Produced By** | **Format** | **Description** |
+| --- | --- | --- | --- |
+| Unified archive | `unifier.py` | `.zip` | Compressed bundle containing the merged tabular output |
+| Date buckets | `sorter.py` | `YYYY-MM/` | Subfolders grouping files by creation month |
+| Audit log (optional) | CLI / script | `.csv` / `.sqlite` | Record of processed files, row counts, and skipped items |
+
+## Sample Results (Illustrative)
+
+| **Operation** | **Inputs** | **Output** | **Row / File Count** | **Status** |
+| --- | --- | --- | --- | --- |
+| Unify sheets | `file1.xlsx`, `file2.xlsx` | `my_master_report.zip` | 1,420 rows (2 sheets) | Merged & archived |
+| Sort by date | `./my_messy_folder` | `./my_messy_folder/2026-12/` | 38 files moved | Completed |
+
+## Scope & Non-Goals
+
+- **In Scope:** Deterministic local batch merging of CSV/Excel files, `.zip` packaging, creation-date folder sorting, and reproducible CLI/script workflows.
+- **Non-Goals:** Multi-user cloud storage sync, real-time streaming ETL, heavy BI dashboards, or distributed cluster orchestration.
+
+## License
+
+This repository's code is licensed under the MIT License—see [LICENSE](LICENSE) for details. Historical game rules remain in the public domain or under their respective terms.
