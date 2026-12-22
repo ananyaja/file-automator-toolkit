@@ -16,16 +16,6 @@ A lightweight, modular set of Python utilities for local file management, tabula
 2. **`sorter.py`**
    - Scans a target directory and organizes files into `YYYY-MM` subfolders based on creation date.
 
-## Requirements
-
-- Python 3.8+
-- `pandas`
-- `openpyxl`
-
-```bash
-pip install pandas openpyxl
-```
-
 ## Quick Start
 
 ```shell
