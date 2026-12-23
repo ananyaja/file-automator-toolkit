@@ -10,11 +10,20 @@ A lightweight, modular set of Python utilities for local file management, tabula
 ## Included Utilities
 
 1. **`unifier.py`**
-   - Combines multiple Excel (`.xlsx`) sheets or CSV (`.csv`) datasets into a single unified dataset/workbook.
-   - Aligns matching column names across input sources.
-   - Packages the resulting output into a `.zip` archive using your base output name.
+  - Combines multiple Excel (`.xlsx`) sheets or CSV (`.csv`) datasets into a single unified dataset/workbook.
+  - Aligns matching column names across input sources.
+  - Packages the resulting output into a `.zip` archive using your base output name.
 2. **`sorter.py`**
-   - Scans a target directory and organizes files into `YYYY-MM` subfolders based on creation date.
+  - Scans a target directory and organizes files into `YYYY-MM` subfolders based on creation date.
+
+## Requirements
+
+- **Python:** 3.8+
+- **Core packages:** `pandas` and `openpyxl` (pinned in [requirements.txt](requirements.txt))
+
+```shell
+pip install -r requirements.txt
+```
 
 ## Quick Start
 
@@ -25,7 +34,7 @@ python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 
 # 2. Install dependencies
-pip install pandas openpyxl
+pip install -r requirements.txt
 
 # 3. Run your Python entry script or REPL
 python -c "from unifier import unify_excel_sheets; unify_excel_sheets(['file1.xlsx', 'file2.xlsx'], 'my_master_report')"
