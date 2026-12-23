@@ -77,6 +77,12 @@ file-automator-toolkit/
 - **In Scope:** Deterministic local batch merging of CSV/Excel files, `.zip` packaging, creation-date folder sorting, and reproducible CLI/script workflows.
 - **Non-Goals:** Multi-user cloud storage sync, real-time streaming ETL, heavy BI dashboards, or distributed cluster orchestration.
 
+### Limitations
+
+- **Mismatched columns:** Column alignment assumes consistent headers; renamed, missing, or extra columns can introduce `NaN` gaps or unexpected schema drift.
+- **Empty sheets or files:** Blank worksheets, header-only files, or inconsistent merged-cell layouts may fail or produce zero-row entries without pre-checks.
+- **OS creation-timestamp differences:** File "creation date" behavior varies across operating systems and filesystems (for example, Linux metadata often differs from Windows/macOS birth times or copy/move operations), so `YYYY-MM` buckets can shift after transfers.
+
 ## Notes & Articles
 
 - **Overview:** [Automating Excel & Spreadsheet Consolidation with Python](https://shortnminimalist.blogspot.com/2026/12/python-file-automation-unify-excel-sheets.html) — high-level context on why `unify_excel_sheets` separates batch merging and `.zip` packaging from downstream analysis.
