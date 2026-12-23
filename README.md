@@ -68,6 +68,10 @@ file-automator-toolkit/
 - **In Scope:** Deterministic local batch merging of CSV/Excel files, `.zip` packaging, creation-date folder sorting, and reproducible CLI/script workflows.
 - **Non-Goals:** Multi-user cloud storage sync, real-time streaming ETL, heavy BI dashboards, or distributed cluster orchestration.
 
+## Notes & Articles
+
+- **Overview:** [Automating Excel & Spreadsheet Consolidation with Python](https://shortnminimalist.blogspot.com/2026/12/python-file-automation-unify-excel-sheets.html) — high-level context on why `unify_excel_sheets` separates batch merging and `.zip` packaging from downstream analysis.
+
 ## Credits
 
 - **AI Assistance:** Developed with support from Gemini and complementary AI coding/research tools for drafting, structuring, and iteration.
