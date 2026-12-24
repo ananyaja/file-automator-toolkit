@@ -24,24 +24,41 @@ resource-triage-pipeline/
 ├── config/
 │   └── rules.yaml                 # Topic keywords, purpose tags, defaults, and staleness threshold
 ├── data/
-│   ├── bookmarks.html             # Optional browser bookmark export (input)
 │   ├── inbox_urls.txt             # Quick raw link drop zone (cleared after ingestion)
 │   ├── links.csv                  # Canonical structured link store
 │   ├── pdf_inbox/                 # Unsorted PDFs waiting to be processed
-│   ├── pdf_library/               # Organized PDFs grouped into <topic>/ and combined-topic folders
-│   └── pdf_needs_review/          # Quarantined password-protected or unreadable PDFs
-├── src/
-│   ├── __init__.py
+│   └── pdf_library/               # Organized PDFs grouped into <topic>/ and combined-topic folders
+├── docs/
+│   └── CLIENT_AUDIT_SUMMARY.md    # Client-facing audit summary template / notes
+├── file_automation/               # Merged file-automator-toolkit (Excel & file utilities)
+│   ├── samples/                   # Sample Excel inputs (file1.xlsx, file2.xlsx)
+│   ├── src/
+│   │   ├── sorter.py              # File sorting automation
+│   │   └── unifier.py             # Spreadsheet unification utility
+│   ├── output/                    # Generated reports and sorted output folder
+│   ├── requirements.txt
+│   ├── LICENSE
+│   └── README.md
+├── lab_and_tools/
+│   └── arcade-logic-lab/          # Merged standalone interactive logic lab
+│       ├── checkers/
+│       ├── connect-four/
+│       ├── tic-tac-toe/
+│       ├── index.html
+│       ├── LICENSE
+│       └── README.md
+├── src/                           # Core URL & PDF triage pipeline
+│   ├── audit_report.py            # Generates REPORT.md with counts, broken links, and stale items
+│   ├── filter_links.py            # Queries, updates, exports, and safely prunes links.csv
 │   ├── import_bookmarks.py        # Extracts HTTP/HTTPS links from bookmarks.html into inbox_urls.txt
 │   ├── ingest_links.py            # Normalizes, deduplicates, fetches metadata, classifies, and logs URLs
-│   ├── organize_pdfs.py           # Legacy/simple PDF topic sorter (kept for reference if needed)
-│   ├── triage_pdfs_pipeline.py    # Unified PDF pipeline: SHA-256 dedup, quarantine, smart rename, topic sort
-│   ├── filter_links.py            # Queries, updates, exports, and safely prunes links.csv
-│   └── audit_report.py            # Generates REPORT.md with counts, broken links, and stale items
-├── .gitignore                     # Ignores venvs and Python cache files
-├── LICENSE                        # MIT License
-├── requirements.txt               # Python dependencies
-└── README.md                      # Project documentation
+│   ├── organize_pdfs.py           # Legacy/simple PDF topic sorter
+│   ├── preview_rename_pdfs.py     # Preview helper for conditional PDF renaming
+│   └── triage_pdfs_pipeline.py    # Unified PDF pipeline: SHA-256 dedup, quarantine, rename, sort
+├── LICENSE
+├── README.md
+├── REPORT.md
+└── requirements.txt
 ```
 
 ## Setup
