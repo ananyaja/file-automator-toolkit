@@ -1,0 +1,18 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local Colab / Jupyter artifacts
+.ipynb_checkpoints/
+sample_data/
+
+# Logs & temporary files
+*.log
+*.tmp

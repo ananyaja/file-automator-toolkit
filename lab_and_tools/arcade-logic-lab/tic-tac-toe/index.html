@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic-Tac-Toe · Arcade Logic Lab</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 440px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 1rem 0; }
+    button.cell { aspect-ratio: 1; font-size: 2rem; font-weight: 700; border: 1px solid #9ca3af; border-radius: 8px; background: #fff; cursor: pointer; }
+    button.cell:disabled { cursor: default; background: #f9fafb; }
+    .controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    select, button.action { padding: 0.4rem 0.75rem; border-radius: 6px; border: 1px solid #9ca3af; background: #f3f4f6; cursor: pointer; }
+    .scoreboard { display: flex; gap: 1rem; font-size: 0.95rem; margin-top: 0.5rem; }
+    .status { font-weight: 600; margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a href="../index.html">← Hub</a>
+    <div class="controls">
+      <select id="mode" aria-label="Game mode">
+        <option value="bot">vs Bot (O)</option>
+        <option value="pvp">2 Players</option>
+      </select>
+      <button class="action" id="reset-board" type="button">Reset Board</button>
+      <button class="action" id="reset-score" type="button">Reset Scores</button>
+    </div>
+  </div>
+  <h1>Tic-Tac-Toe</h1>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="status" id="status">Turn: X</div>
+  <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+
+  <script>
+    const LINES = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+    const boardEl = document.getElementById("board");
+    const statusEl = document.getElementById("status");
+    const scoreEl = document.getElementById("scoreboard");
+    const modeEl = document.getElementById("mode");
+    const resetBoardEl = document.getElementById("reset-board");
+    const resetScoreEl = document.getElementById("reset-score");
+
+    const score = { p1: 0, draws: 0, p2: 0 };
+    let cells, turn, over;
+
+    function checkWinner(b) {
+      for (const [a, c, d] of LINES) {
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+      }
+      return b.every(Boolean) ? "draw" : null;
+    }
+
+    function pickBotMove(b) {
+      for (const mark of ["O", "X"]) {
+        for (let i = 0; i < 9; i++) {
+          if (!b[i]) {
+            const copy = b.slice();
+            copy[i] = mark;
+            if (checkWinner(copy) === mark) return i;
+          }
+        }
+      }
+      if (!b[4]) return 4;
+      const open = b.map((v, i) => v ? null : i).filter(v => v !== null);
+      return open[0];
+    }
+
+    function recordResult(res) {
+      if (res === "X") score.p1 += 1;
+      else if (res === "O") score.p2 += 1;
+      else if (res === "draw") score.draws += 1;
+    }
+
+    function renderScore() {
+      const p2Label = modeEl.value === "bot" ? "Bot (O)" : "O";
+      scoreEl.textContent = `X: ${score.p1} | Draws: ${score.draws} | ${p2Label}: ${score.p2}`;
+    }
+
+    function render() {
+      boardEl.innerHTML = "";
+      cells.forEach((val, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "cell";
+        btn.type = "button";
+        btn.textContent = val || "";
+        btn.disabled = Boolean(val) || over;
+        btn.setAttribute("aria-label", `Cell ${idx + 1}${val ? ", " + val : ""}`);
+        btn.addEventListener("click", () => play(idx));
+        boardEl.appendChild(btn);
+      });
+      renderScore();
+      const res = checkWinner(cells);
+      if (res === "draw") statusEl.textContent = "Result: Draw";
+      else if (res) statusEl.textContent = `Winner: ${res}`;
+      else statusEl.textContent = `Turn: ${turn}`;
+    }
+
+    function play(idx) {
+      if (over || cells[idx]) return;
+      cells[idx] = turn;
+      const res = checkWinner(cells);
+      if (res) { over = true; recordResult(res); render(); return; }
+      turn = turn === "X" ? "O" : "X";
+      render();
+      if (modeEl.value === "bot" && turn === "O" && !over) {
+        const move = pickBotMove(cells);
+        if (move !== undefined) {
+          cells[move] = "O";
+          const botRes = checkWinner(cells);
+          if (botRes) { over = true; recordResult(botRes); }
+          turn = "X";
+          render();
+        }
+      }
+    }
+
+    function resetBoard() {
+      cells = Array(9).fill(null);
+      turn = "X";
+      over = false;
+      render();
+    }
+
+    function resetScores() {
+      score.p1 = 0; score.draws = 0; score.p2 = 0;
+      renderScore();
+    }
+
+    resetBoardEl.addEventListener("click", resetBoard);
+    resetScoreEl.addEventListener("click", resetScores);
+    modeEl.addEventListener("change", () => { resetScores(); resetBoard(); });
+    resetBoard();
+  </script>
+</body>
+</html>
