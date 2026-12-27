@@ -1,0 +1,2 @@
+source_file,row_num,reason,order_id,city,status,amount
+orders.csv,2,missing_city;invalid_amount,ORD-102,,dirty,N/A
